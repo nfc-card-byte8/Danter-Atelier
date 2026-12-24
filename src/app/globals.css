@@ -69,6 +69,21 @@
   .tabla th { text-align: left; font-weight: 400; color: var(--color-niebla); font-size: .9rem; }
   .tabla th, .tabla td { padding: .75rem 1rem .75rem 0; border-bottom-width: 1px; vertical-align: middle; }
 
+  /* Panel de administración: fondo blanco y el azul noche de la marca en letras y botones. */
+  .tema-claro {
+    --color-noche: #ffffff;
+    --color-noche-2: #f3f5fa;
+    --color-noche-3: #e2e8f4;
+    --color-oro: #0c1325;
+    --color-oro-claro: #1f3a78;
+    --color-marfil: #0c1325;
+    --color-niebla: #4d5870;
+    --color-granate: #a01c2b;
+    --color-verde: #1b6640;
+    color-scheme: light; background: var(--color-noche); color: var(--color-marfil);
+  }
+  body:has(.tema-claro) { background: #ffffff; }
+
   /* Cinta métrica: marca corta cada 10 px y larga cada 50 px. */
   .cinta {
     height: 26px; background-color: var(--color-oro);
