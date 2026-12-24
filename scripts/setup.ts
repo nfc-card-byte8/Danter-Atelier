@@ -48,10 +48,13 @@ if (admin) {
   console.log("Ya existe un administrador.");
 } else if (email && password && password.length >= 8) {
   const passwordHash = await hashPassword(password);
-  await db
+  const [created] = await db
     .insert(schema.users)
     .values({ email, name: "Danter Atelier", passwordHash, role: "admin" })
-    .onConflictDoUpdate({ target: schema.users.email, set: { role: "admin", passwordHash } });
+    .onConflictDoUpdate({ target: schema.users.email, set: { role: "admin", passwordHash } })
+    .returning();
+  // Si alguien ya había creado una cuenta con ese correo, sus sesiones abiertas no heredan el acceso.
+  await db.delete(schema.sessions).where(eq(schema.sessions.userId, created.id));
   console.log("Administrador creado.");
 } else {
   console.warn("Sin administrador: define ADMIN_EMAIL y ADMIN_PASSWORD (8 caracteres o más) y vuelve a desplegar.");
