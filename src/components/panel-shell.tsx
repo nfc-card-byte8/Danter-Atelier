@@ -9,17 +9,19 @@ export function PanelShell({
   user,
   links,
   other,
+  light,
   children,
 }: {
   title: string;
   user: User;
   links: { href: string; label: string; count?: number }[];
   other?: { href: string; label: string };
+  light?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen">
-      <header className="border-t-3 border-b border-t-oro">
+    <div className={`min-h-screen ${light ? "tema-claro" : ""}`}>
+      <header className="border-t-3 border-b border-t-[#d1ad3b]">
         <div className="mx-auto flex max-w-[90rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3">
           <Link href="/" className="flex items-center gap-3 font-titulo text-xl text-oro">
             <Image src="/marca/monograma.png" alt="" width={38} height={36} />

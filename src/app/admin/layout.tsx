@@ -19,6 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <PanelShell
       title="Administración"
+      light
       user={user}
       other={{ href: "/soporte", label: "Soporte" }}
       links={[
